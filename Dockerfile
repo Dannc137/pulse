@@ -10,5 +10,6 @@ RUN mvn clean package -DskipTests -B
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
-EXPOSE 8080
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring
 ENTRYPOINT ["java", "-jar", "app.jar"]
