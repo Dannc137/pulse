@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input id="msg" placeholder="type something">
+  <button onclick="send()">Send</button>
+  <pre id="log"></pre>
+
+  <script>
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    const socket = new WebSocket(proto + "//" + location.host + "/ws/echo");
+
+    socket.onopen    = ()  => log("** connected");
+    socket.onmessage = (e) => log("<- " + e.data);
+    socket.onclose   = ()  => log("** closed");
+    socket.onerror   = ()  => log("** error");
+
+    function send() {
+      const box = document.getElementById("msg");
+      socket.send(box.value);
+      log("-> " + box.value);
+      box.value = "";
+    }
+
+    function log(text) {
+      document.getElementById("log").textContent += text + "\n";
+    }
+  </script>
+</body>
+</html>
