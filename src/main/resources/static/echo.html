@@ -35,17 +35,27 @@
       }
 
       connect();
+const box = document.getElementById("msg");
 
-      function send() {
-        const box = document.getElementById("msg");
-        if (socket.readyState !== WebSocket.OPEN) {
-          log("** not connected");
-          return;
-        }
-        socket.send(box.value);
-        log("-> " + box.value);
-        box.value = "";
-      }
+box.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    send();
+  }
+});
+
+function send() {
+  if (socket.readyState !== WebSocket.OPEN) {
+    log("** not connected");
+    return;
+  }
+
+  const text = box.value.trim();
+  if (!text) return;
+
+  socket.send(text);
+  log("-> " + text);
+  box.value = "";
+}
 
       function log(text) {
         document.getElementById("log").textContent += text + "\n";
