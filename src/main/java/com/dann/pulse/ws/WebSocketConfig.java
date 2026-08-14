@@ -9,15 +9,15 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 @EnableWebSocket
 public class WebSocketConfig implements WebSocketConfigurer {
 
-    private final EchoHandler echoHandler;
+    private final ChatHandler chatHandler;
 
-    public WebSocketConfig(EchoHandler echoHandler) {
-        this.echoHandler = echoHandler;
+    public WebSocketConfig(ChatHandler chatHandler) {
+        this.chatHandler = chatHandler;
     }
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(echoHandler, "/ws/echo")
+        registry.addHandler(chatHandler, "/ws/chat")
                 .setAllowedOrigins("*"); //restrict origins later sha ain't safe
     }
 }
