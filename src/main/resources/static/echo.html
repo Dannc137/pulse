@@ -18,7 +18,10 @@
           log("** connected");
         };
 
-        socket.onmessage = (e) => log("<- " + e.data);
+        socket.onmessage = (e) => {
+          const data = JSON.parse(e.data);
+          log("<- " + data.sender + ": " + data.content);
+        };
         socket.onerror = () => log("** error");
 
         socket.onclose = () => {
@@ -52,7 +55,7 @@
         const text = box.value.trim();
         if (!text) return;
 
-        socket.send(text);
+        socket.send(JSON.stringify({ sender: "dann", content: text }));
         log("-> " + text);
         box.value = "";
       }
